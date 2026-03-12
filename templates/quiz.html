@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Quiz — Level {{ current_level }} | EASA Dispatcher{% endblock %}
+
+{% block content %}
+<div class="quiz-page">
+    <!-- Top Bar -->
+    <div class="quiz-top-bar">
+        <div class="quiz-info">
+            <span class="info-tag">Question <strong>{{ question_num }}</strong> / {{ total_questions }}</span>
+            <span class="info-tag topic-tag">{{ question.topic }}</span>
+            {% if ai_enabled %}<span class="info-tag ai-tag">🤖 AI</span>{% endif %}
+        </div>
+        <div class="score-display">
+            Score: <strong>{{ score }}</strong>
+        </div>
+    </div>
+
+    <!-- Level Indicator -->
+    <div class="level-bar-container">
+        <div class="level-bar">
+            {% for i in range(1, 11) %}
+            <div class="level-dot {% if i < current_level %}completed{% elif i == current_level %}active{% endif %}" title="Level {{ i }}">
+                {{ i }}
+            </div>
+            {% endfor %}
+        </div>
+        <div class="level-label">Level <span id="current-level-display">{{ current_level }}</span> of 10</div>
+    </div>
+
+    <!-- Question Card -->
+    <div class="question-card" id="question-card">
+        <div class="question-header">
+            <span class="difficulty-badge level-{{ current_level }}">Level {{ current_level }}</span>
+        </div>
+        <h2 class="question-text" id="question-text">{{ question.question }}</h2>
+
+        <!-- Options -->
+        <div class="options-container" id="options-container">
+            {% for key, value in question.options.items() %}
+            <button class="option-btn" id="option-{{ key }}" data-answer="{{ key }}" onclick="selectOption('{{ key }}')">
+                <span class="option-letter">{{ key }}</span>
+                <span class="option-text">{{ value }}</span>
+            </button>
+            {% endfor %}
+        </div>
+
+        <!-- Submit -->
+        <button class="submit-btn" id="submit-btn" onclick="submitAnswer()" disabled>
+            Submit Answer
+        </button>
+    </div>
+
+    <!-- Feedback Overlay (hidden initially) -->
+    <div class="feedback-overlay" id="feedback-overlay" style="display:none;">
+        <div class="feedback-card" id="feedback-card">
+            <div class="feedback-icon" id="feedback-icon"></div>
+            <h3 class="feedback-title" id="feedback-title"></h3>
+            <div class="feedback-answer" id="feedback-answer"></div>
+            <p class="feedback-explanation" id="feedback-explanation"></p>
+            <div class="feedback-level-change" id="feedback-level-change"></div>
+            <button class="next-btn" id="next-btn" onclick="nextQuestion()">
+                <span id="next-btn-text">Next Question</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

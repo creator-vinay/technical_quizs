@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}EASA Flight Dispatcher Quiz — Home{% endblock %}
+
+{% block content %}
+<div class="landing-page">
+
+    <div class="hero">
+        <div class="hero-badge">
+            <span class="badge-icon">✈️</span>
+            <span>EASA Flight Dispatcher</span>
+        </div>
+        <h1>AI-Driven Adaptive<br><span class="gradient-text">Quiz System</span></h1>
+        <p class="hero-subtitle">
+            Test your Flight Dispatcher knowledge across <strong>Navigation</strong> and <strong>Meteorology</strong>
+            with our AI-powered adaptive quiz. 10 levels of progressively challenging questions.
+        </p>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+        <form action="/start" method="POST">
+            <button type="submit" class="start-btn" id="start-quiz-btn">
+                <span>Launch Quiz</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🧭</div>
+            <h3>Navigation</h3>
+            <p>VOR, ILS, RNAV, ETOPS, PBN, flight planning, fuel calculations, and oceanic operations.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🌤️</div>
+            <h3>Meteorology</h3>
+            <p>METAR/TAF, fronts, turbulence, icing, jet streams, volcanic ash, and convective systems.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>AI-Adaptive</h3>
+            <p>Questions adapt to your level. Correct answers advance you; incorrect answers let you retry at the same
+                difficulty.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>10 Levels</h3>
+            <p>From basic terminology to expert-level complex operational scenarios under the EASA framework.</p>
+        </div>
+    </div>
+
+    <!-- How it works -->
+    <div class="how-it-works">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <p>Start at <strong>Level 1</strong> with a basic question</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <p><strong>Correct?</strong> Advance to the next level</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <p><strong>Incorrect?</strong> Stay &amp; retry at same level</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <p>Complete <strong>10 questions</strong> and get your final level</p>
+            </div>
+        </div>
+    </div>
+
+
+    {% if ai_enabled %}
+    <!--div class="ai-status ai-on">
+        <span class="pulse-dot"></span>
+        AI Engine Active — Dynamic question generation enabled
+    </div-->
+    {% else %}
+</div>
+{% endif %}
+
+<!-- Start Button -->
+
+</div>
+{% endblock %}

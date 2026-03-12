@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Results | EASA Dispatcher Quiz{% endblock %}
+
+{% block content %}
+<div class="results-page">
+    <div class="results-card">
+        <!-- Badge & Rating -->
+        <div class="results-badge">{{ results.badge }}</div>
+        <h1 class="results-title">{{ results.rating }}</h1>
+        <p class="results-subtitle">Final Level Achieved: <strong>{{ results.final_level }}</strong> / 10</p>
+
+        <!-- Score Circle -->
+        <div class="score-circle-container">
+            <div class="score-circle" style="--percentage: {{ results.percentage }}">
+                <span class="score-number">{{ results.score }}</span>
+                <span class="score-label">/ {{ results.total }}</span>
+            </div>
+            <p class="score-pct">{{ "%.0f"|format(results.percentage) }}% Correct</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">{{ results.highest_level_reached }}</div>
+                <div class="stat-label">Highest Level</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ results.score }}</div>
+                <div class="stat-label">Correct Answers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ results.total - results.score }}</div>
+                <div class="stat-label">Incorrect</div>
+            </div>
+        </div>
+
+        <!-- Topic Breakdown -->
+        <div class="topic-breakdown">
+            <h2>Performance by Topic</h2>
+            <div class="topic-bars">
+                {% for topic, data in results.topic_scores.items() %}
+                {% if data.total > 0 %}
+                <div class="topic-row">
+                    <span class="topic-name">{{ topic }}</span>
+                    <div class="topic-bar-bg">
+                        <div class="topic-bar-fill" style="width: {{ (data.correct / data.total * 100)|round }}%"></div>
+                    </div>
+                    <span class="topic-score">{{ data.correct }}/{{ data.total }}</span>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Question History -->
+        <div class="history-section">
+            <h2>Question Review</h2>
+            {% for entry in results.history %}
+            <div class="history-item {% if entry.is_correct %}correct{% else %}incorrect{% endif %}">
+                <div class="history-header">
+                    <span class="history-num">Q{{ entry.question_num }}</span>
+                    <span class="history-level">Level {{ entry.level }}</span>
+                    <span class="history-topic">{{ entry.topic }}</span>
+                    <span class="history-result">{% if entry.is_correct %}✅{% else %}❌{% endif %}</span>
+                </div>
+                <p class="history-question">{{ entry.question }}</p>
+                <div class="history-answers">
+                    {% if not entry.is_correct %}
+                    <span class="history-user-ans">Your answer: {{ entry.user_answer }}</span>
+                    {% endif %}
+                    <span class="history-correct-ans">Correct: {{ entry.correct_answer }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Actions -->
+        <div class="results-actions">
+            <form action="/restart" method="POST" style="display:inline;">
+                <button type="submit" class="start-btn" id="retry-btn">
+                    <span>Try Again</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
